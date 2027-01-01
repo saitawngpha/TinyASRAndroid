@@ -19,9 +19,12 @@ TinyASRSwift. The user builds it on GitHub Actions only.
   Release run it.
 - Workflows: `ci.yml` (push/PR: Rust, unit tests, AAR artifact), `release.yml` (workflow_dispatch version: tag, GitHub
   release with the AAR, Maven repo pushed to the `maven` branch). The `maven` branch only works while the repo is public.
+- JitPack: `jitpack.yml` runs `scripts/jitpack-install.sh`, which builds nothing. It downloads the release AAR, checks
+  the `.sha256`, rewrites the maven-branch POM to `com.github.saitawngpha:TinyASRAndroid` and runs `mvn install:install-file`.
+  This works only for tags the Release workflow made after jitpack.yml existed (0.1.1 and later; tag 0.1.0 has no jitpack.yml).
 - Tests: `src/test` holds JVM tests (JSON parsing, transcript, resampler). `ModelTest` (androidTest) is skipped when no
   model is on the device. `scripts/run-model-test.sh` pushes a model into the test app's external files folder.
 - 2027-01-01, Pixel_7_Pro_API_35 emulator (arm64, no i8mm): all 5 ModelTests passed with NoveTaiASR's shn.tzf and
   ShanSample.wav, language `th`. The 15 s clip took 0.63 s. After shan_thai conversion the text equals the iOS reference
   except one phrase near the end ("ၼႂ်းသေဝဵင်းၵႂၢမ်းမႄး" vs "ၼႂ်းဝဵင်းၵွၵ်းၼႆႉ"). The chunked and whole-buffer runs agree.
-- No git init here: the user creates and pushes the repo. Pushing .github/workflows needs a token with the `workflow` scope.
+- Repo: github.com/saitawngpha/TinyASRAndroid (main). First CI run green 2027-01-01. Pushing .github/workflows needs a token with the `workflow` scope.
