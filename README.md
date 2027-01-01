@@ -19,11 +19,11 @@ with the NDK on GitHub Actions and wrapped in a Kotlin API. You never build Rust
 dependencyResolutionManagement {
     repositories {
         google(); mavenCentral()
-        maven("https://raw.githubusercontent.com/<owner>/TinyASRAndroid/maven")
+        maven("https://raw.githubusercontent.com/saitawngpha/TinyASRAndroid/maven")
     }
 }
 // app/build.gradle.kts
-dependencies { implementation("com.saitawngpha:tinyasr:0.1.0") }
+dependencies { implementation("com.saitawngpha:tinyasr:0.1.2") }
 ```
 
 Or from [JitPack](https://jitpack.io/#saitawngpha/TinyASRAndroid) (from 0.1.2 on, or any commit). JitPack builds nothing: `jitpack.yml`
