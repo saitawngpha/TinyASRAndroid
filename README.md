@@ -26,12 +26,12 @@ dependencyResolutionManagement {
 dependencies { implementation("com.saitawngpha:tinyasr:0.1.0") }
 ```
 
-Or from [JitPack](https://jitpack.io/#saitawngpha/TinyASRAndroid) (from 0.1.1 on). JitPack builds nothing: `jitpack.yml`
+Or from [JitPack](https://jitpack.io/#saitawngpha/TinyASRAndroid) (from 0.1.2 on, or any commit). JitPack builds nothing: `jitpack.yml`
 takes the AAR of the GitHub release and checks it against the release checksum.
 
 ```kotlin
 maven("https://jitpack.io")
-implementation("com.github.saitawngpha:TinyASRAndroid:0.1.1")
+implementation("com.github.saitawngpha:TinyASRAndroid:0.1.2")
 ```
 
 You can also download `tinyasr-<version>.aar` from the GitHub release and add it with `implementation(files("libs/tinyasr-0.1.0.aar"))`.

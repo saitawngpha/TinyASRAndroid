@@ -19,9 +19,12 @@ TinyASRSwift. The user builds it on GitHub Actions only.
   Release run it.
 - Workflows: `ci.yml` (push/PR: Rust, unit tests, AAR artifact), `release.yml` (workflow_dispatch version: tag, GitHub
   release with the AAR, Maven repo pushed to the `maven` branch). The `maven` branch only works while the repo is public.
-- JitPack: `jitpack.yml` runs `scripts/jitpack-install.sh`, which builds nothing. It downloads the release AAR, checks
-  the `.sha256`, rewrites the maven-branch POM to `com.github.saitawngpha:TinyASRAndroid` and runs `mvn install:install-file`.
-  This works only for tags the Release workflow made after jitpack.yml existed (0.1.1 and later; tag 0.1.0 has no jitpack.yml).
+- JitPack: `jitpack.yml` runs `scripts/jitpack-install.sh`, which builds nothing. It downloads the release AAR (a commit
+  or branch build gets the latest release's), checks the `.sha256`, and rewrites the maven-branch POM to
+  `com.github.saitawngpha:TinyASRAndroid`. It runs `mvn install:install-file` **in a temp folder** (a pom.xml in the
+  current folder breaks mvn), then copies pom.xml + the AAR into the project folder. JitPack finds the artifact through
+  that pom.xml ("No build artifacts found" without it). Commit eacf6b7739 built green 2027-01-01. Tags 0.1.0 and 0.1.1
+  predate the fix, so JitPack works from 0.1.2.
 - Tests: `src/test` holds JVM tests (JSON parsing, transcript, resampler). `ModelTest` (androidTest) is skipped when no
   model is on the device. `scripts/run-model-test.sh` pushes a model into the test app's external files folder.
 - 2027-01-01, Pixel_7_Pro_API_35 emulator (arm64, no i8mm): all 5 ModelTests passed with NoveTaiASR's shn.tzf and
