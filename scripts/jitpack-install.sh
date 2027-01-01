@@ -37,12 +37,13 @@ sed -e "s#<groupId>com.saitawngpha</groupId>#<groupId>$GROUP</groupId>#" \
     "$WORK/release.pom" > "$WORK/tinyasr.pom"
 grep -q "<groupId>$GROUP</groupId>" "$WORK/tinyasr.pom"
 
+# Run from the temporary folder: a pom.xml in the current folder would make Maven treat it as a project.
+(cd "$WORK" && mvn -B install:install-file -Dfile=tinyasr.aar -DpomFile=tinyasr.pom \
+  -DgroupId="$GROUP" -DartifactId="$ARTIFACT" -Dversion="$VERSION" -Dpackaging=aar)
+ls -l "$HOME/.m2/repository/${GROUP//.//}/$ARTIFACT/$VERSION/" || true
+
 # JitPack reads the group, artifact and version from a pom.xml in the project folder to find the installed files in
 # ~/.m2, and expects the artifacts in the project folder too.
 cp "$WORK/tinyasr.pom" pom.xml
 cp "$WORK/tinyasr.aar" "$ARTIFACT-$VERSION.aar"
-
-mvn -B install:install-file -Dfile="$ARTIFACT-$VERSION.aar" -DpomFile=pom.xml \
-  -DgroupId="$GROUP" -DartifactId="$ARTIFACT" -Dversion="$VERSION" -Dpackaging=aar
-ls -l "$HOME/.m2/repository/${GROUP//.//}/$ARTIFACT/$VERSION/" || true
 echo "installed $GROUP:$ARTIFACT:$VERSION (from release $RELEASE)"
