@@ -1,0 +1,117 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.saitawngpha",
+    "module": "tinyasr",
+    "version": "0.1.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.3"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-android",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "tinyasr-0.1.2.aar",
+          "url": "tinyasr-0.1.2.aar",
+          "size": 1226674,
+          "sha512": "efd2537d9127bc5f35c426c89bfa501c0f6a09db1ecb3a3e11b9fc44cb8709b8219f85ab0a47ec93b082b66358416c4bfbc6cefcb657ef2f782b578f3cd272fb",
+          "sha256": "037a18a8887d12c982a4df37d0cf2f257c9041cf0d4b24bf38d757ce1aa06e55",
+          "sha1": "40fd39af8826199cd80ecef1daa023e1a20c8609",
+          "md5": "7a24f9b0efc9a5922f6e10b727d2e788"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.9.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-android",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "tinyasr-0.1.2.aar",
+          "url": "tinyasr-0.1.2.aar",
+          "size": 1226674,
+          "sha512": "efd2537d9127bc5f35c426c89bfa501c0f6a09db1ecb3a3e11b9fc44cb8709b8219f85ab0a47ec93b082b66358416c4bfbc6cefcb657ef2f782b578f3cd272fb",
+          "sha256": "037a18a8887d12c982a4df37d0cf2f257c9041cf0d4b24bf38d757ce1aa06e55",
+          "sha1": "40fd39af8826199cd80ecef1daa023e1a20c8609",
+          "md5": "7a24f9b0efc9a5922f6e10b727d2e788"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "tinyasr-0.1.2-sources.jar",
+          "url": "tinyasr-0.1.2-sources.jar",
+          "size": 12744,
+          "sha512": "2dba9ef8310c9bb96e6a50b8588c65a39dccd63d70df1cea81ac6cc758d828ef42dd3470a27cc9930a038c2854f7e842bc98e4b83424aa8752a9a3b8fbe0aa99",
+          "sha256": "fe93b9c27f4336ce525886ed9041ba188900ff91343ee4d2f3dcde96a6e26edb",
+          "sha1": "c54d98036656b5249a62a442d80c36c7654366b4",
+          "md5": "b9639099378b0d251fdd98f7e687a986"
+        }
+      ]
+    }
+  ]
+}
