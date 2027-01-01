@@ -1,7 +1,7 @@
 # JitPack (https://jitpack.io/#saitawngpha/TinyASRAndroid) can't build the Rust engine, so it builds nothing:
 # it takes the AAR that the Release workflow attached to the GitHub release of the same version, with the POM from
 # the maven branch (for the dependencies), and installs them as com.github.saitawngpha:TinyASRAndroid:<version>.
-# Only released versions (tags made by the Release workflow, from 0.1.1 on) work on JitPack.
+# A release tag gets its own AAR; a commit or branch build gets the latest release's.
 jdk:
   - openjdk17
 install:
